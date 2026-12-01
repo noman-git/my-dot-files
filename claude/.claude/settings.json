@@ -69,13 +69,13 @@
     "claude-code-mods": {
       "source": {
         "source": "github",
-        "repo": "hamzafer/claude-code-mods"
+        "repo": "noman-git/claude-code-mods"
       }
     },
     "open-paths": {
       "source": {
         "source": "github",
-        "repo": "kiankhooban/open-paths"
+        "repo": "noman-git/open-paths"
       }
     },
     "workflow-conductor": {
