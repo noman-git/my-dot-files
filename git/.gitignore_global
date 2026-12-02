@@ -1,3 +1,6 @@
 venv
 
 **/.claude/settings.local.json
+
+# Agent Graph plans
+.plans/
