@@ -28,6 +28,20 @@
     ]
   },
   "model": "opus",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write|NotebookEdit|Bash|Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.local/bin/herdr-trail gate",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
   "enabledPlugins": {
     "lua-lsp@claude-plugins-official": true,
     "gopls-lsp@claude-plugins-official": true,
@@ -36,7 +50,6 @@
     "heatmap@claude-code-mods": true,
     "mission-control@claude-code-mods": false,
     "replay-theater@claude-code-mods": false,
-    "open-paths@open-paths": true,
     "workflow-conductor@workflow-conductor": true
   },
   "extraKnownMarketplaces": {
@@ -44,12 +57,6 @@
       "source": {
         "source": "github",
         "repo": "noman-git/claude-code-mods"
-      }
-    },
-    "open-paths": {
-      "source": {
-        "source": "github",
-        "repo": "noman-git/open-paths"
       }
     },
     "workflow-conductor": {
