@@ -472,13 +472,15 @@ submodule, as `nvim/.config/nvim` is my-nvim-config. `install_mac.sh` runs
 `herdr/install.sh`, which links my Herdr settings, keys, `AGENTS.local.md`
 and layouts into `~/.config/herdr-app`, copies my mods into Herdr (Herdr
 does not reload a mod whose folder or files are links), and installs Work
-Graph with `--setup`. Spaces, space folders and other state that Herdr
+Graph from its own submodule (`herdr/work-graph`, at a release tag) with
+`--setup`. Spaces, space folders and other state that Herdr
 writes itself are not in it.
 
 Herdr writes through the links, so a zoom or key change is a change in the
 submodule. After a change to a mod, `herdr/install.sh save` copies it into
 the submodule. Commit and push in `herdr/`, then commit the new submodule
-commit here, as for nvim. After a Cockpit update, run `herdr/install.sh`
+commit here, as for nvim. To update Work Graph, check out the new tag in
+`herdr/work-graph` and commit it in `herdr/` (see its README). After a Cockpit update, run `herdr/install.sh`
 again: Cockpit's installer puts back its mod without my changes.
 
 Install Herdr from herdr.dev (and Cockpit, for its layouts) before
