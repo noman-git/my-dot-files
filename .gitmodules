@@ -2,3 +2,7 @@
 	path = nvim/.config/nvim
 	url = git@github.com:noman-git/my-nvim-config.git
 	branch = main
+[submodule "herdr"]
+	path = herdr
+	url = git@github.com:noman-git/my-herdr-config.git
+	branch = main

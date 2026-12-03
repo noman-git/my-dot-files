@@ -4,7 +4,8 @@
 #   ./install_mac.sh [--no-brew] [--no-defaults]
 #
 # Order: Homebrew, packages from pkgs/Brewfile, wallust, submodules, stow,
-# macOS defaults, first wallust colours, then start the desktop apps.
+# Herdr (herdr/install.sh), macOS defaults, first wallust colours, then
+# start the desktop apps.
 # Re-runnable: brew bundle skips installed packages, cargo skips an installed
 # wallust, and stow uses -R.
 #
@@ -144,11 +145,20 @@ start_apps() {
   launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.noman.login-apps.plist" || true
 }
 
+# herdr/ is the my-herdr-config submodule: its install.sh links my Herdr
+# settings, keys and layouts, copies my mods, and installs Work Graph (its
+# --setup adds the plan rules and /plan, and finds the gate hook in claude/).
+install_herdr() {
+  log "setting up Herdr"
+  "$REPO/herdr/install.sh"
+}
+
 main() {
   [ "$DO_BREW" = 1 ] && install_brew
   log "updating submodules"
   git submodule update --init --recursive
   stow_packages
+  install_herdr
   [ "$DO_DEFAULTS" = 1 ] && set_defaults
   build_glassbar
   seed_colours

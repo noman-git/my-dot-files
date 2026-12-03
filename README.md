@@ -34,6 +34,8 @@ mac-desktop/          stow package for the macOS desktop:
                                    sketchybar,wallust,karabiner}
                         ~/.local/bin/mac-wallpaper
                         ~/Library/LaunchAgents/com.noman.{glassbar,login-apps}.plist
+herdr/                my Herdr setup: the my-herdr-config submodule
+                        (settings, keys, layouts, mods; see [Herdr](#herdr))
 pkgs/Brewfile         macOS packages for brew bundle
 install_mac.sh        full macOS setup
 install_ubuntu.sh     shell-only setup for Ubuntu machines
@@ -462,6 +464,25 @@ installers create `~/.claude` before stow, so only `settings.json` is a link
 and Claude Code's history and caches stay out of git. If Claude Code ever
 replaces the link with a plain file (for example after `/config`), copy the
 change into `claude/.claude/settings.json` and run `stow -R claude`.
+
+### Herdr
+
+`herdr/` is the [my-herdr-config](https://github.com/noman-git/my-herdr-config)
+submodule, as `nvim/.config/nvim` is my-nvim-config. `install_mac.sh` runs
+`herdr/install.sh`, which links my Herdr settings, keys, `AGENTS.local.md`
+and layouts into `~/.config/herdr-app`, copies my mods into Herdr (Herdr
+does not reload a mod whose folder or files are links), and installs Work
+Graph with `--setup`. Spaces, space folders and other state that Herdr
+writes itself are not in it.
+
+Herdr writes through the links, so a zoom or key change is a change in the
+submodule. After a change to a mod, `herdr/install.sh save` copies it into
+the submodule. Commit and push in `herdr/`, then commit the new submodule
+commit here, as for nvim. After a Cockpit update, run `herdr/install.sh`
+again: Cockpit's installer puts back its mod without my changes.
+
+Install Herdr from herdr.dev (and Cockpit, for its layouts) before
+`install_mac.sh`.
 
 ### Login apps
 
