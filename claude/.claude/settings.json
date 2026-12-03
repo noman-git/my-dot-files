@@ -35,7 +35,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$HOME/.local/bin/agent-graph gate",
+            "command": "$HOME/.local/bin/work-graph gate",
             "timeout": 5
           }
         ]
