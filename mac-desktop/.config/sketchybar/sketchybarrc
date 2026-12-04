@@ -13,7 +13,7 @@ FONT="JetBrainsMono Nerd Font"
 # right above every window.
 # No bar background: the wallpaper or window behind shows through. The
 # active workspace pill and the menus keep the glass style. OmniWM keeps
-# windows under the bar (gaps.outer.top = 38 in settings.toml: 32 + 6).
+# windows under the bar (gaps.outer.top = 38 in settings.luau: 32 + 6).
 sketchybar --bar position=top height=32 color=0x00000000 border_width=0 \
   corner_radius=0 margin=0 y_offset=0 blur_radius=0 shadow=off \
   topmost=off sticky=on padding_left=10 padding_right=26 notch_width=200

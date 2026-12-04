@@ -1,5 +1,5 @@
 -- App and system binds that OmniWM cannot run itself. OmniWM owns the window
--- binds (~/.config/omniwm/settings.toml). mainMod is Option, the key in the
+-- binds (~/.config/omniwm/settings.luau). mainMod is Option, the key in the
 -- SUPER position on a Mac keyboard, the same as the OmniWM binds.
 --
 -- install_mac.sh points Hammerspoon at this file with
@@ -173,7 +173,7 @@ guardKeyTap:start()
 
 -- Option+1..9: go to that workspace; on it already, go back to the one before
 -- (Hyprland workspace_back_and_forth). OmniWM has no setting for this, so
--- these keys are unassigned in its settings.toml. They run on key down like
+-- these keys are unassigned in its settings.luau. They run on key down like
 -- the OmniWM binds, not on key up like bind().
 for n = 1, 9 do
     local function go()
@@ -750,7 +750,7 @@ bind({ "ctrl", "alt" }, "p", "power menu", function() powerChooser:show() end)
 
 -- Key hints, like KeyHints.sh and KeyBinds.sh on Arch (Option+H and
 -- Option+Shift+K): a searchable list of the Hammerspoon binds above, the
--- OmniWM binds read from its settings.toml, and the Karabiner and macOS keys.
+-- OmniWM binds read from its settings.luau, and the Karabiner and macOS keys.
 -- Enter on a Hammerspoon bind runs it.
 local MOD_NAMES = { ctrl = "Ctrl", alt = "Option", shift = "Shift", cmd = "Cmd" }
 local function chord(mods, key)
@@ -781,14 +781,21 @@ local function omniwmLabel(id)
     return (words .. " " .. arg):gsub("%.", " "):gsub("%s+", " "):gsub("%s$", "")
 end
 
+-- OmniWM 0.9 keeps its settings in settings.luau; settings.toml is read only
+-- when there is no settings.luau (OmniWM 0.7.6). "Default" is a key that
+-- OmniWM sets itself inside the palette or Overview, not a global bind.
 local function omniwmBinds()
-    local f = io.open(os.getenv("HOME") .. "/.config/omniwm/settings.toml")
+    local dir = os.getenv("HOME") .. "/.config/omniwm/"
+    local f, pattern = io.open(dir .. "settings.luau"), 'binding = "([^"]+)",%s*id = "([^"]+)"'
+    if not f then
+        f, pattern = io.open(dir .. "settings.toml"), '%[%[hotkeys%]%]%s*binding = "([^"]+)"%s*id = "([^"]+)"'
+    end
     if not f then return {} end
     local text = f:read("*a")
     f:close()
     local out = {}
-    for binding, id in text:gmatch('%[%[hotkeys%]%]%s*binding = "([^"]+)"%s*id = "([^"]+)"') do
-        if binding ~= "Unassigned" then
+    for binding, id in text:gmatch(pattern) do
+        if binding ~= "Unassigned" and binding ~= "Default" then
             table.insert(out, { text = binding:gsub("Control", "Ctrl"):gsub("Command", "Cmd"),
                 subText = "OmniWM: " .. omniwmLabel(id) })
         end

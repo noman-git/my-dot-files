@@ -30,7 +30,7 @@ seed/wallpaper.jpg    first wallpaper, so wallust has colours before you pick on
 install_arch.sh       full setup; calls install_system.sh at the end
 install_system.sh     /etc, /boot, SDDM theme, groups, services (sudo, idempotent)
 mac-desktop/          stow package for the macOS desktop:
-                        ~/.config/{omniwm/settings.toml,hammerspoon/init.lua,
+                        ~/.config/{omniwm/settings.luau,hammerspoon/init.lua,
                                    sketchybar,wallust,karabiner}
                         ~/.local/bin/mac-wallpaper
                         ~/Library/LaunchAgents/com.noman.{glassbar,login-apps}.plist
@@ -234,7 +234,7 @@ What replaces what:
 mainMod is `Option`, the key in the SUPER position on a Mac keyboard, so the
 binds sit where the Hyprland binds sit. `ALT` binds on Arch use `Command`
 here. Window binds are in OmniWM; app binds are in Hammerspoon. `Option+H`
-lists every bind, including all OmniWM binds read from its `settings.toml`.
+lists every bind, including all OmniWM binds read from its `settings.luau`.
 
 | Bind                          | Action                                 |
 | ----------------------------- | -------------------------------------- |
@@ -433,23 +433,27 @@ The picker (`Option+W`) lists the JPG, PNG and WebP files under
 thumbnails in `~/.cache/wallpaper-thumbs`. Effects (`Option+Shift+W`) use
 ImageMagick on the original of the current wallpaper. The shuffle sets a
 random wallpaper every 30 minutes; `hs.settings` keeps it on across
-restarts. The OmniWM border colour is fixed in `settings.toml`; wallust does
+restarts. The OmniWM border colour is fixed in `settings.luau`; wallust does
 not change it.
 
 ### Editing the OmniWM config
 
-`settings.toml` is the complete file that OmniWM writes. The schema is
-strict: one missing key, an unknown hotkey id, or the same id twice makes
-OmniWM reject the whole file and run with defaults. Change values in place
-and do not delete keys. OmniWM reloads the file on save.
+Since OmniWM 0.9, the settings are a Luau file, `settings.luau`: one table
+with every setting, written by OmniWM in its own key order. OmniWM reloads
+it on save. Change values in place and do not delete keys or hotkey entries.
 
-The Settings window writes back to the same file through the symlink, so a
-change there shows in `git status`. OmniWM rewrites the file in its own key
-order and drops comments, so the file has no comments.
+On its first start, 0.9 converted `settings.toml` into `settings.luau`
+(every value and all 68 binds carried over). OmniWM no longer reads
+`settings.toml` while `settings.luau` exists; the TOML file stays in the repo
+only to go back to 0.7.6, which cannot read Luau.
 
-After an OmniWM upgrade that adds a key or a hotkey, OmniWM rewrites the file
-and keeps a copy as `settings.toml.pre-v4` (or the next version) next to it.
-Commit the rewritten file.
+Both files are links into this repo, so a change made in the Settings window
+shows in `git status` if OmniWM writes through the link. Check that the link
+is still there after the first change in the Settings window
+(`ls -l ~/.config/omniwm`).
+
+An optional `init.luau` next to `settings.luau` can add shortcuts, palette
+commands, window rules and timers; there is none yet.
 
 ### Claude Code notifications
 
