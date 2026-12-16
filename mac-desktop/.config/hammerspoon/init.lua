@@ -5,6 +5,10 @@
 -- install_mac.sh points Hammerspoon at this file with
 --   defaults write org.hammerspoon.Hammerspoon MJConfigFile ~/.config/hammerspoon/init.lua
 
+-- hs.ipc lets the `hs` command line tool run Lua in this config, so a
+-- terminal can move and resize windows.
+require("hs.ipc")
+
 local mainMod = { "alt" }
 
 local function sh(cmd)
